@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FileImage, ImagePlus, Loader2, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
+import { BadgeCheck, FileImage, ImagePlus, Loader2, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import { ACCEPT_ATTRIBUTE, MAX_FILE_SIZE } from '../lib/constants';
 import { cn } from '../lib/cn';
 import { formatBytes, formatDimensions } from '../lib/imageUtils';
@@ -149,6 +149,11 @@ export default function ImageUploader({
           </span>
           <span aria-hidden="true">·</span>
           <span>Max {formatBytes(MAX_FILE_SIZE)}</span>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1.5">
+            <BadgeCheck size={14} aria-hidden="true" />
+            100% free · no quality loss
+          </span>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1.5">
             <ImagePlus size={14} aria-hidden="true" />

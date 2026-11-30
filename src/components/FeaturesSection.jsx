@@ -17,7 +17,7 @@ const features = [
     icon: Download,
     title: 'Clean exports',
     description:
-      'Download a full-resolution PNG with genuine transparency, or choose JPG/WebP for smaller files with your custom background baked in.',
+      'Download a full-resolution PNG with genuine transparency and zero quality loss, or choose JPG/WebP for smaller files with your custom background baked in.',
   },
 ];
 
@@ -29,7 +29,8 @@ export default function FeaturesSection() {
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-600">Why Trimly</span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">Everything you need, nothing you don’t.</h2>
           <p className="mt-4 text-base text-zinc-500">
-            A focused editor that does one job well — cut out your subject and make it yours.
+            A focused editor that does one job well — cut out your subject and make it yours. 100% free, with no
+            watermarks and no quality loss.
           </p>
         </div>
 

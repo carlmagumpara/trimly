@@ -1,4 +1,4 @@
-import { ArrowDown, LockKeyhole, Sparkles, WandSparkles } from 'lucide-react';
+import { ArrowDown, BadgeCheck, LockKeyhole, Sparkles, WandSparkles } from 'lucide-react';
 
 export default function HeroSection() {
   return (
@@ -6,7 +6,7 @@ export default function HeroSection() {
       <div className="mx-auto max-w-4xl px-4 pb-10 pt-16 text-center sm:px-6 sm:pb-14 sm:pt-24">
         <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-violet-700 shadow-sm">
           <Sparkles size={14} aria-hidden="true" />
-          AI-powered · On-device · No sign-up
+          100% Free · On-device · No sign-up
         </div>
 
         <h1 className="text-balance text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
@@ -14,8 +14,8 @@ export default function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg">
-          Cut out any subject with precision, change the background in a click, and export a crisp transparent PNG — all
-          inside your browser. Your images never leave your device.
+          Cut out any subject with precision, change the background in a click, and export a crisp transparent PNG at
+          its original resolution — 100% free, all inside your browser. Your images never leave your device.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -39,6 +39,10 @@ export default function HeroSection() {
           <span className="inline-flex items-center gap-1.5">
             <LockKeyhole size={14} className="text-violet-500" aria-hidden="true" />
             100% private processing
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <BadgeCheck size={14} className="text-violet-500" aria-hidden="true" />
+            No quality loss · no watermarks
           </span>
           <span>PNG · JPG · WebP</span>
           <span>Up to 12 MB per image</span>

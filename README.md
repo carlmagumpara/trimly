@@ -1,6 +1,6 @@
 # Trimly — AI Image Background Remover
 
-A polished React + Vite web app that removes image backgrounds with a **real AI model**, lets you replace the background, and exports full-resolution images. Everything runs in the browser — no account, no uploaded images, no API keys.
+A polished React + Vite web app that removes image backgrounds with a **real AI model**, lets you replace the background, and exports full-resolution images. **100% free**, with no watermarks and no quality loss. Everything runs in the browser — no account, no uploaded images, no API keys.
 
 ## Quick start
 
@@ -21,6 +21,8 @@ Processing uses [`@imgly/background-removal`](https://www.npmjs.com/package/@img
 - **Images are never uploaded.** The only network requests are for the model/runtime assets, hosted by IMG.LY, on first use; the browser caches them afterwards.
 - First run downloads roughly **80 MB** (`isnet_fp16`, the default) or **40 MB** (`isnet_quint8`). Progress is shown during download and inference.
 - Processing has a 4-minute timeout to accommodate slow first downloads.
+- **100% free:** no sign-up, no watermarks, no paid API and no usage quota.
+- **No quality loss:** the model config uses `rescale: true`, so the alpha matte is generated at the source resolution. The cut-out is exported as a lossless PNG at the original dimensions — no downscaling and no re-compression. JPG/WebP are opt-in lossy formats with a user-controlled quality slider.
 
 ### Optional configuration
 
@@ -39,7 +41,7 @@ Copy `.env.example` to `.env.local` to set them. There is no paid API, no usage 
 - Real AI cut-out with progress, timeout, retry, and graceful error states. No simulated or CSS-only results.
 - Before/after comparison slider with keyboard support, zoom, fit-to-screen, and original/result/compare modes.
 - Background editor: transparent, solid presets, custom hex/colour picker, gradients, uploaded background image, and reset.
-- Full-resolution exports: transparent PNG (genuine alpha), JPG (white flattening when transparent), and WebP (alpha supported), with quality control for lossy formats.
+- Full-resolution, no-quality-loss exports: transparent PNG (genuine alpha, lossless), plus optional JPG (white flattening when transparent) and WebP (alpha supported) with a quality slider.
 - File metadata, descriptive filenames, toasts, privacy notice, responsive layout, focus states, and reduced-motion support.
 
 ## Project structure

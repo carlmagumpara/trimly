@@ -16,7 +16,8 @@ export default function Footer() {
               <span className="text-base font-semibold text-zinc-900">Trimly</span>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-500">
-              A simple, private AI image background remover. Built with React, Vite and an on-device segmentation model.
+              100% free, private AI background removal with no quality loss. Built with React, Vite and an on-device
+              segmentation model.
             </p>
           </div>
 

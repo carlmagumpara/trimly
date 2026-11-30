@@ -20,7 +20,7 @@ export default function ExportControls({
   return (
     <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="export-title">
       <h3 id="export-title" className="text-base font-semibold text-zinc-900">Export your image</h3>
-      <p className="mt-1 text-xs text-zinc-500">Full resolution · {sizeLabel} · descriptive filename</p>
+      <p className="mt-1 text-xs text-zinc-500">100% free · Full resolution · No quality loss · {sizeLabel}</p>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
@@ -77,10 +77,10 @@ export default function ExportControls({
 
       <p className="mt-4 text-xs leading-relaxed text-zinc-400">
         {format === 'image/jpeg' && backgroundType === 'transparent'
-          ? 'JPG cannot store transparency, so a white background is added automatically.'
+          ? 'JPG cannot store transparency, so a white background is added automatically. JPG is lossy — choose PNG for zero quality loss.'
           : keepAlpha
-            ? 'Transparency is preserved with a real alpha channel.'
-            : 'Your selected background is baked into the exported file.'}
+            ? 'Lossless PNG: genuine transparency, original resolution and no quality reduction.'
+            : 'Your selected background is baked into the exported file. JPG/WebP are lossy — choose PNG for zero quality loss.'}
       </p>
     </section>
   );

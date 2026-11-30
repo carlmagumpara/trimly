@@ -6,6 +6,9 @@ const fetchProgress = new Map();
 
 function buildConfig(onProgress) {
   const config = {
+    // Keep the alpha matte at the source resolution and emit lossless PNG.
+    // Disabling `rescale` would downsize the result to the model's input size.
+    rescale: true,
     output: { format: 'image/png', quality: 1 },
     progress: (key, current, total) => {
       if (key.startsWith('fetch:')) {

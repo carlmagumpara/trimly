@@ -211,7 +211,8 @@ export default function App() {
                   </span>
                   <h3 className="mt-4 text-lg font-semibold text-zinc-900">Ready when you are</h3>
                   <p className="mt-1 max-w-md text-sm text-zinc-500">
-                    Our AI will find the subject and erase the background. The first run downloads the model (~80 MB).
+                    Our AI will find the subject and erase the background at its original resolution — 100% free, with
+                    no quality loss. The first run downloads the model (~80 MB).
                   </p>
                   <Button size="lg" className="mt-5" onClick={handleRemoveBackground}>
                     <Sparkles size={18} aria-hidden="true" />
