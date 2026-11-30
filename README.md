@@ -59,9 +59,30 @@ src/
     cn.js                     # tailwind-merge helper
 ```
 
-## Deployment
+## Deploying to Vercel
 
-`npm run build` produces a static `dist/` folder deployable to any static host (Vercel, Netlify, GitHub Pages, etc.). No serverless functions, database, or Firebase are needed. If you self-host the model assets, download them from `https://staticimgly.com/@imgly/background-removal-data/<version>/package.tgz`, serve `package/dist` publicly, and set `VITE_BG_REMOVAL_ASSET_BASE` to that URL.
+The app is a static Vite build, so no serverless functions, database, or Firebase are needed.
+
+### Git integration (recommended)
+
+1. Push the project to GitHub/GitLab/Bitbucket and import it into Vercel.
+2. Vercel detects Vite and uses the settings in `vercel.json`: `npm ci` → `npm run build` → `dist/`.
+3. Set build-time environment variables in **Project Settings → Environment Variables** if you want to change the model or self-host its assets (see the table above). They are plain public config values — never put secrets in `VITE_*` variables.
+4. Every push to a branch produces a preview deployment; the production branch deploys automatically.
+
+`vercel.json` also adds an SPA fallback rewrite, immutable caching for hashed `/assets/*` files, and baseline security headers (no CSP or COOP/COEP, which would interfere with loading the AI model from the IMG.LY CDN).
+
+### CLI
+
+```bash
+npm i -g vercel@latest
+vercel          # preview deployment
+vercel --prod   # production promotion
+```
+
+### Other static hosts
+
+`npm run build` produces a static `dist/` folder that works on Netlify, GitHub Pages, or any static host. Configure SPA fallback to `index.html`. If you self-host the model assets, download them from `https://staticimgly.com/@imgly/background-removal-data/<version>/package.tgz`, serve `package/dist` publicly, and set `VITE_BG_REMOVAL_ASSET_BASE` to that URL.
 
 ## Security note
 
