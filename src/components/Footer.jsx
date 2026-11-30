@@ -47,7 +47,7 @@ export default function Footer() {
             <p className="mt-2 text-xs leading-relaxed text-zinc-500">
               Your images are decoded and processed locally with an ONNX model in your browser. They are never uploaded
               to a server or stored in a database. Temporary preview URLs are revoked when you replace or reset an
-              image. On first use, the model and runtime files (hosted by IMG.LY) are downloaded and cached by your
+              image. On first use, the model and runtime files bundled with this site are loaded and cached by your
               browser; no image data is sent with those requests.
             </p>
           </div>

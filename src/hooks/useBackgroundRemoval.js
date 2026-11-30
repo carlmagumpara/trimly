@@ -19,7 +19,7 @@ function buildConfig(onProgress) {
         const isRuntime = key.toLowerCase().includes('wasm');
         onProgress({
           percent: Math.round(4 + average * 66),
-          label: isRuntime ? 'Loading AI runtime…' : 'Downloading AI model…',
+          label: isRuntime ? 'Loading AI runtime…' : 'Loading AI model…',
         });
         return;
       }
@@ -35,7 +35,12 @@ function buildConfig(onProgress) {
   };
 
   if (MODEL_NAME) config.model = MODEL_NAME;
-  if (MODEL_ASSET_BASE) config.publicPath = MODEL_ASSET_BASE;
+  if (MODEL_ASSET_BASE) {
+    // The library resolves asset names with `new URL(name, publicPath)`, so
+    // the base must be an absolute URL that ends in a slash.
+    const base = MODEL_ASSET_BASE.endsWith('/') ? MODEL_ASSET_BASE : `${MODEL_ASSET_BASE}/`;
+    config.publicPath = new URL(base, window.location.href).href;
+  }
   return config;
 }
 
@@ -71,7 +76,7 @@ function normalizeError(error) {
     lower.includes('load failed') ||
     lower.includes('resource metadata')
   ) {
-    return 'Could not download the AI model. Check your internet connection and try again. Model files are cached after the first download.';
+    return 'Could not load the AI model. Check your connection and try again. Model files are cached after the first load.';
   }
   if (lower.includes('memory') || lower.includes('allocate')) {
     return 'Your device ran out of memory while processing. Try a smaller image or close other tabs.';

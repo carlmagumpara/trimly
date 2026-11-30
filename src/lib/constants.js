@@ -10,7 +10,10 @@ export const ACCEPT_ATTRIBUTE = 'image/png,image/jpeg,image/webp';
 // cached by the browser. Allow a long timeout for that initial download.
 export const PROCESSING_TIMEOUT_MS = 240000;
 export const MODEL_NAME = (import.meta.env.VITE_BG_REMOVAL_MODEL || 'isnet_fp16').trim();
-export const MODEL_ASSET_BASE = (import.meta.env.VITE_BG_REMOVAL_ASSET_BASE || '').trim();
+// Model weights and the ONNX WASM runtime are bundled in public/models/ and
+// served from /models/, so no third-party CDN is needed. Override with an
+// absolute URL (including a trailing slash) to load them from elsewhere.
+export const MODEL_ASSET_BASE = (import.meta.env.VITE_BG_REMOVAL_ASSET_BASE ?? '/models/').trim();
 
 export const EXPORT_FORMATS = [
   { value: 'image/png', label: 'PNG', extension: 'png', hint: 'Keeps transparency' },

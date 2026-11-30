@@ -33,8 +33,8 @@ export default function ProcessingIndicator({ progress }) {
         </div>
 
         <p className="mt-5 text-xs leading-relaxed text-zinc-400">
-          First use downloads the AI model (~80 MB) and caches it in your browser. Your image keeps its original
-          resolution — no downscaling, no re-compression, no quality loss.
+          First use loads the AI model (~80 MB) from this site and caches it in your browser. Your image keeps its
+          original resolution — no downscaling, no re-compression, no quality loss.
         </p>
       </div>
     </div>
